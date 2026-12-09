@@ -1,0 +1,12 @@
+{
+  "id": "ink-bowl",
+  "task": "original_art",
+  "description": "A shallow bowl catches light from one side. A field of parallel strokes makes its curved base visible.",
+  "style_id": "parallel-ink",
+  "format": {
+    "width": 600,
+    "height": 800,
+    "aspect_ratio": "3:4"
+  },
+  "copy": []
+}

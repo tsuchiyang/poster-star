@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "relationships": {
+    "ALIGN": "Use a shared edge or baseline.",
+    "WRAP": "Set the word around an outline and check the tightest curve.",
+    "OCCLUDE": "Let one object pass in front of the other at a readable crossing.",
+    "EMBED": "Match the lettering to the surface carrying it.",
+    "FRAME": "Position the characters around an opening.",
+    "FOLLOW": "Place the baseline along a visible curve.",
+    "INTERLOCK": "Fit an object edge into a gap between letters.",
+    "REPLACE": "Make the readable word take the place of one recognizable form.",
+    "MASK": "Reveal the image through a readable word silhouette.",
+    "CROP": "Cut only an expressive part of a character where its identity survives.",
+    "DEPTH": "Place letters on a consistent foreground or background plane.",
+    "RHYTHM": "Repeat a visual interval in the spacing or scale of the type.",
+    "COUNTERWEIGHT": "Use the headline to balance the visible weight of the subject.",
+    "NEGATIVE_SPACE": "Fit lettering within an opening defined by the subject.",
+    "PERSPECTIVE": "Align the baseline and character height to the same receding plane.",
+    "SCALE_RELATION": "Size the lettering in relation to a recognizable object."
+  },
+  "style_guidance": []
+}

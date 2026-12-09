@@ -1,0 +1,10 @@
+node_modules/
+.work/
+.local/
+outputs/
+coverage/
+*.log
+.env
+.env.*
+*.tgz
+.DS_Store

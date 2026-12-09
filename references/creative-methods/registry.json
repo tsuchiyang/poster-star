@@ -1,0 +1,1452 @@
+{
+  "version": "1.0.0-rc.3",
+  "methods": [
+    {
+      "id": "tier1.mono.focal_release",
+      "name": "重心与疏密",
+      "aliases": [
+        "focal_release"
+      ],
+      "source": "mono-color-skill",
+      "repository": "https://github.com/yanliudesign/mono-color-skill",
+      "commit": "c8ff70597ddedcd65f21a0b528f6a70c35690b0a",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "focus",
+          "release"
+        ],
+        "properties": {
+          "focus": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "focus",
+        "release"
+      ]
+    },
+    {
+      "id": "tier1.mono.type_object_collision",
+      "name": "文字参与主体结构",
+      "aliases": [
+        "type_object_collision"
+      ],
+      "source": "mono-color-skill",
+      "repository": "https://github.com/yanliudesign/mono-color-skill",
+      "commit": "c8ff70597ddedcd65f21a0b528f6a70c35690b0a",
+      "phase": "typography",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "copy_id",
+          "subject_id",
+          "relation"
+        ],
+        "properties": {
+          "copy_id": {
+            "type": "string"
+          },
+          "subject_id": {
+            "type": "string"
+          },
+          "relation": {
+            "enum": [
+              "behind",
+              "interlock",
+              "edge-contact"
+            ]
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "copy_id",
+        "subject_id",
+        "relation"
+      ]
+    },
+    {
+      "id": "tier1.mono.internal_knockout",
+      "name": "主体内部露底",
+      "aliases": [
+        "internal_knockout"
+      ],
+      "source": "mono-color-skill",
+      "repository": "https://github.com/yanliudesign/mono-color-skill",
+      "commit": "c8ff70597ddedcd65f21a0b528f6a70c35690b0a",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "region",
+          "meaning"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "meaning": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated_optional",
+      "required_input_fields": [
+        "subject_id",
+        "region",
+        "meaning"
+      ]
+    },
+    {
+      "id": "tier1.mono.plate_role_budget",
+      "name": "墨色承担结构角色",
+      "aliases": [
+        "plate_role_budget"
+      ],
+      "source": "mono-color-skill",
+      "repository": "https://github.com/yanliudesign/mono-color-skill",
+      "commit": "c8ff70597ddedcd65f21a0b528f6a70c35690b0a",
+      "phase": "surface",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "roles",
+          "budget"
+        ],
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "color",
+                "role"
+              ],
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "budget": {
+            "type": "number"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "roles",
+        "budget"
+      ]
+    },
+    {
+      "id": "tier1.relic.relational_abstraction",
+      "name": "保留关系再简化",
+      "aliases": [
+        "relational_abstraction"
+      ],
+      "source": "photo-relic-editorial",
+      "repository": "https://github.com/wnby/photo-relic-editorial",
+      "commit": "2232da16afddc7940e2e2f280bfb85aa62da1bae",
+      "phase": "observe",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "keep",
+          "omit"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "keep": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "omit": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "keep",
+        "omit"
+      ]
+    },
+    {
+      "id": "tier1.relic.grounding_anchor",
+      "name": "接触与空间支撑",
+      "aliases": [
+        "grounding_anchor"
+      ],
+      "source": "photo-relic-editorial",
+      "repository": "https://github.com/wnby/photo-relic-editorial",
+      "commit": "2232da16afddc7940e2e2f280bfb85aa62da1bae",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "contact_anchor",
+          "support",
+          "depth_cues"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "contact_anchor": {
+            "type": "string"
+          },
+          "support": {
+            "type": "string"
+          },
+          "depth_cues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "contact_anchor",
+        "support",
+        "depth_cues"
+      ]
+    },
+    {
+      "id": "tier1.relic.source_hierarchy_transfer",
+      "name": "源光色转视觉重量",
+      "aliases": [
+        "source_hierarchy_transfer"
+      ],
+      "source": "photo-relic-editorial",
+      "repository": "https://github.com/wnby/photo-relic-editorial",
+      "commit": "2232da16afddc7940e2e2f280bfb85aa62da1bae",
+      "phase": "observe",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "source_color",
+          "light_role"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "source_color": {
+            "type": "string"
+          },
+          "light_role": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "source_color",
+        "light_role"
+      ]
+    },
+    {
+      "id": "tier1.silhouette.reciprocal_mask",
+      "name": "同源正负形呼应",
+      "aliases": [
+        "reciprocal_mask"
+      ],
+      "source": "silhouette-group-collage",
+      "repository": "https://github.com/liuzihe849-png/silhouette-group-collage",
+      "commit": "9abc11bfb2ce18d89739436da750132dff31f7e2",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "treatment",
+          "difference",
+          "connection"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "treatment": {
+            "enum": [
+              "silhouette",
+              "duotone",
+              "negative"
+            ]
+          },
+          "difference": {
+            "type": "string"
+          },
+          "connection": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "treatment",
+        "difference",
+        "connection"
+      ]
+    },
+    {
+      "id": "tier1.silhouette.protected_source_regions",
+      "name": "明确原像素保护范围",
+      "aliases": [
+        "protected_source_regions"
+      ],
+      "source": "silhouette-group-collage",
+      "repository": "https://github.com/liuzihe849-png/silhouette-group-collage",
+      "commit": "9abc11bfb2ce18d89739436da750132dff31f7e2",
+      "phase": "repair",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "policy"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "policy": {
+            "enum": [
+              "whole-asset",
+              "opaque-interior"
+            ]
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "policy"
+      ]
+    },
+    {
+      "id": "tier1.silhouette.group_mask_topology",
+      "name": "保留群像空间拓扑",
+      "aliases": [
+        "group_mask_topology"
+      ],
+      "source": "silhouette-group-collage",
+      "repository": "https://github.com/liuzihe849-png/silhouette-group-collage",
+      "commit": "9abc11bfb2ce18d89739436da750132dff31f7e2",
+      "phase": "observe",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "topology",
+          "count",
+          "order"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "topology": {
+            "enum": [
+              "shared-ground",
+              "connected-group",
+              "separate-contours"
+            ]
+          },
+          "count": {
+            "type": "number"
+          },
+          "order": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "topology",
+        "count",
+        "order"
+      ]
+    },
+    {
+      "id": "tier1.silhouette.type_seam_bridge",
+      "name": "标题连接不同画面场",
+      "aliases": [
+        "type_seam_bridge"
+      ],
+      "source": "silhouette-group-collage",
+      "repository": "https://github.com/liuzihe849-png/silhouette-group-collage",
+      "commit": "9abc11bfb2ce18d89739436da750132dff31f7e2",
+      "phase": "typography",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "copy_id",
+          "fields",
+          "connection"
+        ],
+        "properties": {
+          "copy_id": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "connection": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated_optional",
+      "required_input_fields": [
+        "copy_id",
+        "fields",
+        "connection"
+      ]
+    },
+    {
+      "id": "tier1.surreal.region_role_replacement",
+      "name": "按空间角色替换场景",
+      "aliases": [
+        "region_role_replacement"
+      ],
+      "source": "surreal-pop-collage",
+      "repository": "https://github.com/2998980-hue/surreal-pop-collage",
+      "commit": "5bcf6f52592b3c83a384e5314556d2eac804dcc0",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "anchor",
+          "regions"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "region",
+                "role"
+              ],
+              "properties": {
+                "region": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "anchor",
+        "regions"
+      ]
+    },
+    {
+      "id": "tier1.surreal.single_scale_anomaly",
+      "name": "一次尺度矛盾",
+      "aliases": [
+        "single_scale_anomaly"
+      ],
+      "source": "surreal-pop-collage",
+      "repository": "https://github.com/2998980-hue/surreal-pop-collage",
+      "commit": "5bcf6f52592b3c83a384e5314556d2eac804dcc0",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "factor",
+          "reason"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "factor": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "factor",
+        "reason"
+      ]
+    },
+    {
+      "id": "tier1.surreal.directed_repeat",
+      "name": "沿路径递变重复",
+      "aliases": [
+        "directed_repeat"
+      ],
+      "source": "surreal-pop-collage",
+      "repository": "https://github.com/2998980-hue/surreal-pop-collage",
+      "commit": "5bcf6f52592b3c83a384e5314556d2eac804dcc0",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "count",
+          "scales",
+          "path"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "count": {
+            "type": "number"
+          },
+          "scales": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated_optional",
+      "required_input_fields": [
+        "subject_id",
+        "count",
+        "scales",
+        "path"
+      ]
+    },
+    {
+      "id": "tier2a.heytea.single_action_contact",
+      "name": "用一个动作联系物件",
+      "aliases": [
+        "single_action_contact"
+      ],
+      "source": "heytea-style",
+      "repository": "https://github.com/Hchen1218/heytea-style",
+      "commit": "d5125372adcc945c2314cfb649c50407379a18ab",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "actor",
+          "action",
+          "contact_anchor"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "contact_anchor": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "actor",
+        "action",
+        "contact_anchor"
+      ]
+    },
+    {
+      "id": "tier2a.heytea.separate_title_layer",
+      "name": "标题可单独修订",
+      "aliases": [
+        "separate_title_layer"
+      ],
+      "source": "heytea-style",
+      "repository": "https://github.com/Hchen1218/heytea-style",
+      "commit": "d5125372adcc945c2314cfb649c50407379a18ab",
+      "phase": "typography",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "copy_id",
+          "repair",
+          "relationship"
+        ],
+        "properties": {
+          "copy_id": {
+            "type": "string"
+          },
+          "repair": {
+            "enum": [
+              "image-local-edit",
+              "code-layer"
+            ]
+          },
+          "relationship": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "copy_id",
+        "repair",
+        "relationship"
+      ]
+    },
+    {
+      "id": "tier2a.heytea.material_region_assignment",
+      "name": "按区域分配媒介",
+      "aliases": [
+        "material_region_assignment"
+      ],
+      "source": "heytea-style",
+      "repository": "https://github.com/Hchen1218/heytea-style",
+      "commit": "d5125372adcc945c2314cfb649c50407379a18ab",
+      "phase": "surface",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "zones",
+          "reason"
+        ],
+        "properties": {
+          "zones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target",
+                "medium",
+                "role"
+              ],
+              "properties": {
+                "target": {
+                  "type": "string"
+                },
+                "medium": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "zones",
+        "reason"
+      ]
+    },
+    {
+      "id": "tier2a.heytea.information_role_reflow",
+      "name": "主角改变时重新构图",
+      "aliases": [
+        "information_role_reflow"
+      ],
+      "source": "heytea-style",
+      "repository": "https://github.com/Hchen1218/heytea-style",
+      "commit": "d5125372adcc945c2314cfb649c50407379a18ab",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "variant",
+          "focus",
+          "balance"
+        ],
+        "properties": {
+          "variant": {
+            "enum": [
+              "with-title",
+              "without-title"
+            ]
+          },
+          "focus": {
+            "type": "string"
+          },
+          "balance": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "variant",
+        "focus",
+        "balance"
+      ]
+    },
+    {
+      "id": "tier2a.travel.semantic_omission",
+      "name": "识别锚点与省略",
+      "aliases": [
+        "semantic_omission"
+      ],
+      "source": "photo-to-travel-sketch",
+      "repository": "https://github.com/liigoQi/photo-to-travel-sketch",
+      "commit": "12606b047c3cb95b1c35ff50982520d811163a7e",
+      "phase": "observe",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "main_anchor",
+          "keep",
+          "omit"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "main_anchor": {
+            "type": "string"
+          },
+          "keep": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "omit": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "main_anchor",
+        "keep",
+        "omit"
+      ]
+    },
+    {
+      "id": "tier2a.travel.selective_color_support",
+      "name": "局部颜色与纸白",
+      "aliases": [
+        "selective_color_support"
+      ],
+      "source": "photo-to-travel-sketch",
+      "repository": "https://github.com/liigoQi/photo-to-travel-sketch",
+      "commit": "12606b047c3cb95b1c35ff50982520d811163a7e",
+      "phase": "image",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "painted",
+          "unpainted",
+          "reason"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "painted": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unpainted": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "painted",
+        "unpainted",
+        "reason"
+      ]
+    },
+    {
+      "id": "tier2a.travel.accent_cluster_rhythm",
+      "name": "源色簇形成阅读路径",
+      "aliases": [
+        "accent_cluster_rhythm"
+      ],
+      "source": "photo-to-travel-sketch",
+      "repository": "https://github.com/liigoQi/photo-to-travel-sketch",
+      "commit": "12606b047c3cb95b1c35ff50982520d811163a7e",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "color",
+          "clusters",
+          "path"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "clusters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "color",
+        "clusters",
+        "path"
+      ]
+    },
+    {
+      "id": "pixel.subject_type_lockup",
+      "name": "文字锁定主体几何",
+      "aliases": [
+        "subject_type_lockup"
+      ],
+      "source": "pixel-style-poster-skill",
+      "repository": "https://github.com/v92388375-gif/pixel-style-poster-skill",
+      "commit": "b93066b52fc2f32bf9ec3a9a6d379b4088d6fd7b",
+      "phase": "typography",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "copy_id",
+          "subject_id",
+          "relationship"
+        ],
+        "properties": {
+          "copy_id": {
+            "type": "string"
+          },
+          "subject_id": {
+            "type": "string"
+          },
+          "relationship": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "copy_id",
+        "subject_id",
+        "relationship"
+      ]
+    },
+    {
+      "id": "pixel.density_encoded_tone",
+      "name": "用点密度表达影调",
+      "aliases": [
+        "density_encoded_tone"
+      ],
+      "source": "pixel-style-poster-skill",
+      "repository": "https://github.com/v92388375-gif/pixel-style-poster-skill",
+      "commit": "b93066b52fc2f32bf9ec3a9a6d379b4088d6fd7b",
+      "phase": "image",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "levels",
+          "contour"
+        ],
+        "properties": {
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "tone",
+                "density"
+              ],
+              "properties": {
+                "tone": {
+                  "type": "number"
+                },
+                "density": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "contour": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "levels",
+        "contour"
+      ]
+    },
+    {
+      "id": "pixel.dominant_supporting_cluster",
+      "name": "多主体形成主从群组",
+      "aliases": [
+        "dominant_supporting_cluster"
+      ],
+      "source": "pixel-style-poster-skill",
+      "repository": "https://github.com/v92388375-gif/pixel-style-poster-skill",
+      "commit": "b93066b52fc2f32bf9ec3a9a6d379b4088d6fd7b",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subjects",
+          "path"
+        ],
+        "properties": {
+          "subjects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "asset_id",
+                "role"
+              ],
+              "properties": {
+                "asset_id": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subjects",
+        "path"
+      ]
+    },
+    {
+      "id": "stamp.protected_photo_echo_field",
+      "name": "原图与图形回声分工",
+      "aliases": [
+        "protected_photo_echo_field"
+      ],
+      "source": "skill-make-photo-stamp-archive",
+      "repository": "https://github.com/Dlcccc71913/skill-make-photo-stamp-archive",
+      "commit": "1eaae73ad1d4b64a56cee297a924d253f860ac5b",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "source_field",
+          "echo_field",
+          "echo"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "source_field": {
+            "type": "string"
+          },
+          "echo_field": {
+            "type": "string"
+          },
+          "echo": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "source_field",
+        "echo_field",
+        "echo"
+      ]
+    },
+    {
+      "id": "stamp.content_adaptive_mask",
+      "name": "由内容选择图形容器",
+      "aliases": [
+        "content_adaptive_mask"
+      ],
+      "source": "skill-make-photo-stamp-archive",
+      "repository": "https://github.com/Dlcccc71913/skill-make-photo-stamp-archive",
+      "commit": "1eaae73ad1d4b64a56cee297a924d253f860ac5b",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "shape",
+          "keep",
+          "reason"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "shape": {
+            "enum": [
+              "contour",
+              "circle",
+              "portrait-window",
+              "landscape-window"
+            ]
+          },
+          "keep": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "shape",
+        "keep",
+        "reason"
+      ]
+    },
+    {
+      "id": "stamp.local_revision_contract",
+      "name": "限定一次修订范围",
+      "aliases": [
+        "local_revision_contract"
+      ],
+      "source": "skill-make-photo-stamp-archive",
+      "repository": "https://github.com/Dlcccc71913/skill-make-photo-stamp-archive",
+      "commit": "1eaae73ad1d4b64a56cee297a924d253f860ac5b",
+      "phase": "repair",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "baseline_asset_id",
+          "sha256",
+          "target",
+          "change",
+          "locked"
+        ],
+        "properties": {
+          "baseline_asset_id": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          },
+          "locked": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "baseline_asset_id",
+        "sha256",
+        "target",
+        "change",
+        "locked"
+      ]
+    },
+    {
+      "id": "vinyl.motif_family_across_roles",
+      "name": "不同信息区共享视觉家族",
+      "aliases": [
+        "motif_family_across_roles"
+      ],
+      "source": "vinyl-image-generator",
+      "repository": "https://github.com/liigoQi/vinyl-image-generator",
+      "commit": "bed3a1565f985b52c839129049e0e0b6eeb2e8a3",
+      "phase": "compose",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "motif",
+          "color",
+          "roles"
+        ],
+        "properties": {
+          "motif": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "layout"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "layout": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "motif",
+        "color",
+        "roles"
+      ]
+    },
+    {
+      "id": "vinyl.production_process_budget",
+      "name": "工艺与装饰预算",
+      "aliases": [
+        "production_process_budget"
+      ],
+      "source": "vinyl-image-generator",
+      "repository": "https://github.com/liigoQi/vinyl-image-generator",
+      "commit": "bed3a1565f985b52c839129049e0e0b6eeb2e8a3",
+      "phase": "surface",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "process",
+          "max_finishes",
+          "finishes",
+          "reason"
+        ],
+        "properties": {
+          "process": {
+            "type": "string"
+          },
+          "max_finishes": {
+            "type": "number"
+          },
+          "finishes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "process",
+        "max_finishes",
+        "finishes",
+        "reason"
+      ]
+    },
+    {
+      "id": "kodak.effect_eligibility_mask",
+      "name": "效果限定在适用区域",
+      "aliases": [
+        "effect_eligibility_mask"
+      ],
+      "source": "kodak-2383-film-look",
+      "repository": "https://github.com/N1kO724/kodak-2383-film-look",
+      "commit": "e4c0657a69a895d0491e71cd19602e7e4b85c6ab",
+      "phase": "surface",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "effect",
+          "eligible",
+          "protected",
+          "reason"
+        ],
+        "properties": {
+          "effect": {
+            "type": "string"
+          },
+          "eligible": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "protected": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "effect",
+        "eligible",
+        "protected",
+        "reason"
+      ]
+    },
+    {
+      "id": "kodak.geometry_owned_by_compositor",
+      "name": "精确几何由代码负责",
+      "aliases": [
+        "geometry_owned_by_compositor"
+      ],
+      "source": "kodak-2383-film-look",
+      "repository": "https://github.com/N1kO724/kodak-2383-film-look",
+      "commit": "e4c0657a69a895d0491e71cd19602e7e4b85c6ab",
+      "phase": "validate",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "regions",
+          "reason"
+        ],
+        "properties": {
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "layer_id",
+                "box"
+              ],
+              "properties": {
+                "layer_id": {
+                  "type": "string"
+                },
+                "box": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y",
+                    "width",
+                    "height"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "width": {
+                      "type": "number"
+                    },
+                    "height": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "regions",
+        "reason"
+      ]
+    },
+    {
+      "id": "neil.identity_conditioned_abstraction",
+      "name": "按识别要求选择简化程度",
+      "aliases": [
+        "identity_conditioned_abstraction"
+      ],
+      "source": "neil-quentin",
+      "repository": "https://github.com/Nealsun1993/neil-quentin",
+      "commit": "4e4140eb386c005d4b1bfbfc42695c1ae93db697",
+      "phase": "observe",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject_id",
+          "level",
+          "keep",
+          "forbid_additions"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "level": {
+            "enum": [
+              "portrait-identifiable",
+              "silhouette",
+              "landmark",
+              "object"
+            ]
+          },
+          "keep": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forbid_additions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "state": "workflow_integrated",
+      "required_input_fields": [
+        "subject_id",
+        "level",
+        "keep",
+        "forbid_additions"
+      ]
+    }
+  ],
+  "optional_recipes": []
+}

@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://poster.local/schemas/taste-critique-1.0.json",
+  "title": "Original evidence-backed poster taste critique",
+  "description": "Shape validation plus src/taste.mjs validateCritique semantic validation are both required. No visual inference is performed by the validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "candidate_id",
+    "observation",
+    "issues",
+    "aesthetic_scores",
+    "constraint_checks",
+    "uncertainty"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "artifact_id",
+        "depth"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "actually_viewed",
+            "not_viewed"
+          ]
+        },
+        "artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "depth": {
+          "enum": [
+            "surface",
+            "full"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "actually_viewed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "reviewer",
+              "method"
+            ],
+            "properties": {
+              "reviewer": {"type": "string", "minLength": 1},
+              "method": {"type": "string", "minLength": 1},
+              "artifact_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "aesthetic_scores": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/score"
+      }
+    },
+    "constraint_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "constraint_id",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "constraint_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "source",
+        "statement"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "visible_observation",
+            "fact",
+            "preference",
+            "inference"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "derived_from": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "visible_observation"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "locator"
+            ],
+            "properties": {"locator": {"type": "string", "minLength": 1}}
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "fact"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "verified"
+            ],
+            "properties": {
+              "verified": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "inference"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "derived_from"
+            ],
+            "properties": {"derived_from": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}}
+          }
+        }
+      ]
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "claim_type",
+        "issue",
+        "evidence",
+        "impact",
+        "severity",
+        "suggestion",
+        "confidence",
+        "regenerate_required"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "composition",
+            "visual_hierarchy",
+            "spatial_rhythm",
+            "visual_tension",
+            "typography",
+            "color_harmony",
+            "originality",
+            "style_coherence",
+            "overall_taste",
+            "text_accuracy",
+            "information_completeness",
+            "asset_preservation",
+            "aspect_ratio",
+            "brief_adherence",
+            "readability",
+            "anti_slop"
+          ]
+        },
+        "claim_type": {
+          "enum": [
+            "visible_observation",
+            "fact",
+            "preference",
+            "inference"
+          ]
+        },
+        "issue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "minor",
+            "major",
+            "critical"
+          ]
+        },
+        "suggestion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "description",
+            "constraint_ids"
+          ],
+          "properties": {
+            "action": {
+              "enum": [
+                "accept",
+                "local_repair",
+                "regenerate",
+                "relax_noncritical"
+              ]
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "constraint_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "regenerate_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "score",
+        "confidence",
+        "evidence"
+      ],
+      "properties": {
+        "dimension": {
+          "enum": [
+            "composition",
+            "visual_hierarchy",
+            "spatial_rhythm",
+            "visual_tension",
+            "typography",
+            "color_harmony",
+            "originality",
+            "style_coherence",
+            "overall_taste"
+          ]
+        },
+        "score": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Semantic validator additionally enforces artifact identity, actual viewing before scores, cautious surface ranges, unique ids/dimensions/checks, inference links, preference limits, constraint evidence and regeneration necessity. It validates an attestation and cannot prove a caller actually opened an image."
+}

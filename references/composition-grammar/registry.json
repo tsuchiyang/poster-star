@@ -1,0 +1,666 @@
+{
+  "version": "1.0.0-cg1",
+  "actions": [
+    {
+      "id": "subject.crop",
+      "name": "Crop a source field",
+      "category": "subject",
+      "purpose": "Choose a source image window that concentrates attention without rewriting its contents.",
+      "target_count": 1,
+      "aliases": [
+        "subject.edge_crop"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "box": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "y": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ]
+          },
+          "position": {
+            "type": "string",
+            "pattern": "^(?:100(?:\\.0+)?|(?:[0-9]|[1-9][0-9])(?:\\.\\d+)?)% (?:100(?:\\.0+)?|(?:[0-9]|[1-9][0-9])(?:\\.\\d+)?)%$"
+          }
+        },
+        "required": [
+          "box",
+          "position"
+        ]
+      },
+      "source_method_ids": [
+        "tier1.mono.focal_release",
+        "tier1.mono.type_object_collision"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "subject.enlarge",
+      "name": "Enlarge around an anchor",
+      "category": "subject",
+      "purpose": "Make one subject or display phrase carry more visual weight through a deliberate scale jump.",
+      "target_count": 1,
+      "aliases": [
+        "subject.scale_up"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "factor": {
+            "type": "number",
+            "exclusiveMinimum": 1,
+            "maximum": 4
+          },
+          "anchor_x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "anchor_y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "allow_bleed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "factor",
+          "anchor_x",
+          "anchor_y",
+          "allow_bleed"
+        ]
+      },
+      "source_method_ids": [
+        "tier1.mono.focal_release",
+        "tier1.surreal.single_scale_anomaly"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "spatial.overlap",
+      "name": "Establish geometric overlap",
+      "category": "spatial",
+      "purpose": "Make two selected visual objects intersect in page space.",
+      "target_count": 2,
+      "aliases": [
+        "spatial.layer_overlap"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "box": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "y": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ]
+          }
+        },
+        "required": [
+          "box"
+        ]
+      },
+      "source_method_ids": [
+        "tier1.mono.type_object_collision"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "spatial.occlude",
+      "name": "Place an intersecting layer in front",
+      "category": "spatial",
+      "purpose": "Choose which of two already intersecting layers is in front.",
+      "target_count": 2,
+      "aliases": [
+        "spatial.foreground_occlusion"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "source_method_ids": [
+        "tier1.mono.type_object_collision"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "spatial.bleed",
+      "name": "Cross the canvas boundary",
+      "category": "spatial",
+      "purpose": "Use the page edge as an active crop boundary.",
+      "target_count": 1,
+      "aliases": [
+        "spatial.edge_extension"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "box": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "y": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ]
+          }
+        },
+        "required": [
+          "box"
+        ]
+      },
+      "source_method_ids": [
+        "tier1.mono.type_object_collision",
+        "tier1.mono.focal_release"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "type.type_as_mass",
+      "name": "Use a display phrase as a visual mass",
+      "category": "type",
+      "purpose": "Let an exact display phrase carry the primary visual weight.",
+      "target_count": 1,
+      "aliases": [
+        "type.typographic_mass"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "font_size": {
+            "type": "number",
+            "minimum": 48,
+            "maximum": 700
+          },
+          "weight": {
+            "enum": [
+              400,
+              500,
+              600,
+              700,
+              800,
+              900
+            ]
+          },
+          "box": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "y": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ]
+          }
+        },
+        "required": [
+          "font_size",
+          "weight",
+          "box"
+        ]
+      },
+      "source_method_ids": [
+        "tier1.mono.focal_release",
+        "tier1.mono.type_object_collision"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "type.type_behind_subject",
+      "name": "Place display text behind an image",
+      "category": "type",
+      "purpose": "Create a title-subject relationship through controlled depth.",
+      "target_count": 2,
+      "aliases": [
+        "type.subject_foreground_title"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "source_method_ids": [
+        "tier1.mono.type_object_collision"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "image.partial_mask",
+      "name": "Reveal part of an image with a polygon",
+      "category": "image",
+      "purpose": "Make a selected image region visible while the remaining image is clipped.",
+      "target_count": 1,
+      "aliases": [
+        "image.polygon_aperture"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "polygon": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 16,
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "required": [
+          "polygon"
+        ]
+      },
+      "source_method_ids": [
+        "tier1.silhouette.reciprocal_mask",
+        "tier1.mono.internal_knockout"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "image.duotone",
+      "name": "Map image values to two ink colors",
+      "category": "image",
+      "purpose": "Use tonal value to assign two endpoint color roles inside an image region.",
+      "target_count": 1,
+      "aliases": [
+        "image.two_ink_map"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "shadow": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "highlight": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "required": [
+          "shadow",
+          "highlight"
+        ]
+      },
+      "source_method_ids": [
+        "tier1.mono.plate_role_budget"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "material.surface_zones",
+      "name": "Apply justified grain only to an image zone",
+      "category": "material",
+      "purpose": "Restrict optional material variation to a selected image region.",
+      "target_count": 1,
+      "aliases": [
+        "material.region_grain"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "strength": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 0.12
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "strength",
+          "seed",
+          "reason"
+        ]
+      },
+      "source_method_ids": [
+        "tier1.mono.plate_role_budget",
+        "tier1.silhouette.protected_source_regions"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "structures.controlled_void",
+      "name": "Validate a selected quiet region",
+      "category": "structures",
+      "purpose": "Check that a declared quiet region is not invaded by the selected focal layer.",
+      "target_count": 1,
+      "aliases": [
+        "structures.focal_release_gate"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "region": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "y": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ]
+          },
+          "maximum_coverage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.25
+          }
+        },
+        "required": [
+          "region",
+          "maximum_coverage"
+        ]
+      },
+      "source_method_ids": [
+        "tier1.mono.focal_release"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "structures.split_field",
+      "name": "Partition two visual fields",
+      "category": "structures",
+      "purpose": "Create two page fields with a deliberate proportion and shared seam.",
+      "target_count": 2,
+      "aliases": [
+        "structures.two_field_partition"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "axis": {
+            "enum": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "split": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 0.8
+          },
+          "gutter": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 120
+          }
+        },
+        "required": [
+          "axis",
+          "split",
+          "gutter"
+        ]
+      },
+      "source_method_ids": [
+        "tier1.silhouette.reciprocal_mask"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "type.seam_bridge",
+      "name": "Bridge a field seam with exact text",
+      "category": "type",
+      "purpose": "Connect two visual fields with one editable display phrase.",
+      "target_count": 1,
+      "aliases": [
+        "type.join_crossing"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "box": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "y": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 16384
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ]
+          },
+          "axis": {
+            "enum": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "seam": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4096
+          }
+        },
+        "required": [
+          "box",
+          "axis",
+          "seam"
+        ]
+      },
+      "source_method_ids": [
+        "tier1.silhouette.type_seam_bridge"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "image.protected_source_composite",
+      "name": "Protect native opaque source pixels",
+      "category": "image",
+      "purpose": "Declare and verify an unchanged native-size source region after composition.",
+      "target_count": 1,
+      "aliases": [
+        "image.native_source_lock"
+      ],
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "source_sha256"
+        ]
+      },
+      "source_method_ids": [
+        "tier1.silhouette.protected_source_regions"
+      ],
+      "status": "tested"
+    }
+  ]
+}

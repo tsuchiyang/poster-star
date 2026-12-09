@@ -1,0 +1,20 @@
+{
+  "mode": "poster",
+  "delivery": "editable-html",
+  "copy": [
+    {
+      "id": "title",
+      "text": "纸的弧线",
+      "source": "纸的弧线",
+      "permission": "locked",
+      "level": "title"
+    },
+    {
+      "id": "caption",
+      "text": "Paper in Motion",
+      "source": "Paper in Motion",
+      "permission": "locked",
+      "level": "caption"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Poster-Star"
+  short_description: "海报、绘画与照片重绘，结合风格知识、图文设计和成图检查"
+  default_prompt: "使用 $poster-star，根据我的内容与参考完成设计，并核对图内文字和指定保留项。"
+policy:
+  allow_implicit_invocation: true

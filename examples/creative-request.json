@@ -1,0 +1,10 @@
+{
+  "id": "ink-bowl-study",
+  "goal": "Explore the negative shape and repeated arcs of a shallow bowl.",
+  "format": {
+    "width": 600,
+    "height": 800,
+    "ratio": "3:4"
+  },
+  "copy": []
+}

@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "method_status": "original_operational_taxonomy_not_a_universal_classification",
+  "source_requirement": "Public terminology sources are identified in SOURCES.json. The observation prompts are original Poster-Star audit criteria.",
+  "rules": [
+    "Categories overlap. Width, contrast, weight, optical size, writing system and use role remain separate axes.",
+    "A font-family string, theme label or mood is insufficient evidence of a subtype.",
+    "Use unknown and a coarse observable description when the sample cannot distinguish categories.",
+    "Chinese scripts and regional glyph forms are not one-to-one equivalents of Latin families.",
+    "Functions below are hypotheses to compare in context, never automatic theme-to-font mappings."
+  ],
+  "categories": [
+    {
+      "id": "sans.grotesk",
+      "group": "sans",
+      "label": "Grotesk",
+      "observable_cues": [
+        "Inspect apparently sans-serif terminals in several letters.",
+        "Compare letter-specific proportions rather than trusting a historic-sounding family name."
+      ],
+      "distinguish_from": "Neo-grotesk and humanist overlap; a small capital-only sample may not resolve the distinction.",
+      "possible_functions": [
+        "compact announcement",
+        "editorial contrast"
+      ],
+      "verify_in_context": [
+        "counter openness at actual output size",
+        "numeral distinction"
+      ],
+      "source_ids": [
+        "monotype-styles"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "sans.neo_grotesk",
+      "group": "sans",
+      "label": "Neo-Grotesk",
+      "observable_cues": [
+        "Compare regularity of repeated terminals and counters across the sample.",
+        "Inspect the whole word rhythm instead of one circular letter."
+      ],
+      "distinguish_from": "Regularity is a cue, not proof; do not equate neutral tone with this subtype.",
+      "possible_functions": [
+        "stable information system",
+        "restrained heading"
+      ],
+      "verify_in_context": [
+        "hierarchy without relying on family changes",
+        "ambiguous glyphs"
+      ],
+      "source_ids": [
+        "monotype-styles"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "sans.geometric",
+      "group": "sans",
+      "label": "Geometric Sans",
+      "observable_cues": [
+        "Compare repeated circular or near-circular constructions and geometric proportions.",
+        "Check whether the geometry continues beyond O into a, e, G and numerals."
+      ],
+      "distinguish_from": "One round O is insufficient; humanist designs can share geometric components.",
+      "possible_functions": [
+        "formal repetition",
+        "shape-led lettering"
+      ],
+      "verify_in_context": [
+        "long-word rhythm",
+        "a/e and numeral readability"
+      ],
+      "source_ids": [
+        "monotype-styles",
+        "google-selection"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "sans.humanist",
+      "group": "sans",
+      "label": "Humanist Sans",
+      "observable_cues": [
+        "Inspect stroke modulation, aperture and letter-specific proportions together.",
+        "Compare curved-to-straight transitions across lowercase letters."
+      ],
+      "distinguish_from": "Open counters alone do not identify ancestry, and warmth is not a classification.",
+      "possible_functions": [
+        "approachable information",
+        "continuous-reading support"
+      ],
+      "verify_in_context": [
+        "sample of actual language",
+        "small punctuation"
+      ],
+      "source_ids": [
+        "monotype-styles",
+        "google-selection"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "sans.condensed",
+      "group": "sans",
+      "label": "Condensed Sans",
+      "observable_cues": [
+        "Inspect narrow letter proportions in several letters.",
+        "Compare compressed counters against the intended face rather than a horizontally scaled screenshot."
+      ],
+      "distinguish_from": "Width is an axis: a condensed face can also be grotesk, geometric or humanist. Artificial scaling is a separate operation.",
+      "possible_functions": [
+        "narrow title area",
+        "dense event heading"
+      ],
+      "verify_in_context": [
+        "counter loss",
+        "critical dates in narrow forms"
+      ],
+      "source_ids": [
+        "google-selection"
+      ],
+      "knowledge_status": "original_operational_width_axis"
+    },
+    {
+      "id": "sans.extended",
+      "group": "sans",
+      "label": "Extended Sans",
+      "observable_cues": [
+        "Inspect wide letter proportions consistently across multiple words.",
+        "Separate actual wide outlines from added tracking."
+      ],
+      "distinguish_from": "Wide spacing does not make an extended typeface; width can coexist with other subtypes.",
+      "possible_functions": [
+        "horizontal emphasis",
+        "short spacious title"
+      ],
+      "verify_in_context": [
+        "line breaks",
+        "word recognition at full width"
+      ],
+      "source_ids": [
+        "google-selection"
+      ],
+      "knowledge_status": "original_operational_width_axis"
+    },
+    {
+      "id": "serif.old_style",
+      "group": "serif",
+      "label": "Old Style",
+      "observable_cues": [
+        "Inspect serif transitions and apparent diagonal stress together.",
+        "Compare modulation in round and upright letters."
+      ],
+      "distinguish_from": "Historical labels vary; a name or a vintage treatment alone cannot resolve the subtype.",
+      "possible_functions": [
+        "sustained editorial voice",
+        "moderated title texture"
+      ],
+      "verify_in_context": [
+        "small details in chosen reproduction",
+        "actual numerals"
+      ],
+      "source_ids": [
+        "monotype-styles",
+        "google-selection"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "serif.transitional",
+      "group": "serif",
+      "label": "Transitional",
+      "observable_cues": [
+        "Compare stroke contrast and stress against old-style and high-contrast alternatives.",
+        "Inspect serif detail at enough resolution to see transitions."
+      ],
+      "distinguish_from": "It is a continuum; intermediate evidence should stay uncertain.",
+      "possible_functions": [
+        "formal editorial hierarchy",
+        "balanced title and supporting text"
+      ],
+      "verify_in_context": [
+        "thin strokes",
+        "x-height versus surrounding script"
+      ],
+      "source_ids": [
+        "monotype-styles",
+        "google-selection"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "serif.didone",
+      "group": "serif",
+      "label": "Didone",
+      "observable_cues": [
+        "Look for a conjunction of strong thick/thin contrast and a near-vertical stress.",
+        "Inspect hairline serifs and horizontals at the final reproduction size."
+      ],
+      "distinguish_from": "High contrast alone also occurs elsewhere. Luxury is a brief context, not evidence of this category.",
+      "possible_functions": [
+        "delicate display contrast",
+        "large editorial heading"
+      ],
+      "verify_in_context": [
+        "hairline survival",
+        "numerals and punctuation"
+      ],
+      "source_ids": [
+        "monotype-styles"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "serif.slab",
+      "group": "serif",
+      "label": "Slab Serif",
+      "observable_cues": [
+        "Inspect substantial serif shapes on several letters.",
+        "Compare serif-to-stem transitions and remaining stroke contrast."
+      ],
+      "distinguish_from": "Slabs can have different contrast and bracketing; weight alone is insufficient.",
+      "possible_functions": [
+        "material or block-like rhythm",
+        "information with distinct terminals"
+      ],
+      "verify_in_context": [
+        "crowded counters",
+        "dense lines"
+      ],
+      "source_ids": [
+        "monotype-styles",
+        "google-selection"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "serif.contemporary",
+      "group": "serif",
+      "label": "Contemporary Serif",
+      "observable_cues": [
+        "Describe the observed serif structure and unusual combinations explicitly.",
+        "Record which older subtype distinctions the specimen does not settle."
+      ],
+      "distinguish_from": "This is an operational umbrella, not a date proven from pixels or an exclusive historical class.",
+      "possible_functions": [
+        "hybrid editorial voice",
+        "brand-specific contrast"
+      ],
+      "verify_in_context": [
+        "optical size",
+        "cross-script balance"
+      ],
+      "source_ids": [
+        "google-selection"
+      ],
+      "knowledge_status": "original_operational_umbrella"
+    },
+    {
+      "id": "display.experimental",
+      "group": "display",
+      "label": "Experimental Display",
+      "observable_cues": [
+        "Identify exactly which letter conventions are altered.",
+        "Test whether the intended word remains recoverable in this arrangement."
+      ],
+      "distinguish_from": "Unfamiliarity is not proof of experimentation; require observed construction.",
+      "possible_functions": [
+        "conceptual title",
+        "expressive single phrase"
+      ],
+      "verify_in_context": [
+        "recognition by intended audience",
+        "protected facts remain intact"
+      ],
+      "source_ids": [
+        "google-selection"
+      ],
+      "knowledge_status": "original_operational_umbrella"
+    },
+    {
+      "id": "display.decorative",
+      "group": "display",
+      "label": "Decorative Display",
+      "observable_cues": [
+        "Identify ornament added to or integrated into glyphs.",
+        "Separate ornament from background imagery and image artifacts."
+      ],
+      "distinguish_from": "Decoration can coexist with serif, sans or script construction.",
+      "possible_functions": [
+        "ornamental title",
+        "theme-specific lettering"
+      ],
+      "verify_in_context": [
+        "ornament does not resemble extra characters",
+        "text size"
+      ],
+      "source_ids": [
+        "google-selection"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "display.blackletter",
+      "group": "display",
+      "label": "Blackletter",
+      "observable_cues": [
+        "Compare broken or angular stroke rhythm and compact letter construction.",
+        "Inspect multiple lowercase forms rather than a single ornate capital."
+      ],
+      "distinguish_from": "Dark weight and Gothic mood do not identify blackletter; Chinese 黑体 is a different term.",
+      "possible_functions": [
+        "historical quotation",
+        "contemporary cultural contrast"
+      ],
+      "verify_in_context": [
+        "audience recognition",
+        "dense word shapes"
+      ],
+      "source_ids": [
+        "monotype-styles"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "display.stencil",
+      "group": "display",
+      "label": "Stencil",
+      "observable_cues": [
+        "Identify deliberate bridges or breaks within glyphs.",
+        "Check that similar breaks repeat systematically rather than being damage."
+      ],
+      "distinguish_from": "Accidental gaps and damaged generated letters must not be excused as stenciling.",
+      "possible_functions": [
+        "manufacturing reference",
+        "repeatable cut-letter logic"
+      ],
+      "verify_in_context": [
+        "missing-stroke ambiguity",
+        "critical glyph integrity"
+      ],
+      "source_ids": [
+        "google-selection"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "display.decorative_geometric",
+      "group": "display",
+      "label": "Decorative Geometric",
+      "observable_cues": [
+        "Identify the recurring geometric construction and its ornamental role.",
+        "Inspect how motifs alter recognisable letter skeletons."
+      ],
+      "distinguish_from": "Geometric sans need not be decorative, and decoration need not be geometric.",
+      "possible_functions": [
+        "motif-linked heading",
+        "abstract letter-image relation"
+      ],
+      "verify_in_context": [
+        "glyph recovery",
+        "visual hierarchy"
+      ],
+      "source_ids": [
+        "google-selection"
+      ],
+      "knowledge_status": "original_operational_combination"
+    },
+    {
+      "id": "script.formal",
+      "group": "script",
+      "label": "Formal Script",
+      "observable_cues": [
+        "Inspect controlled entry/exit strokes, connections and consistent slant.",
+        "Compare the rhythm of multiple letter joins."
+      ],
+      "distinguish_from": "Flourishes alone do not establish formal script, and formal does not automatically mean luxury.",
+      "possible_functions": [
+        "ceremonial signature",
+        "explicit personal invitation"
+      ],
+      "verify_in_context": [
+        "joins do not change spelling",
+        "swashes do not obscure facts"
+      ],
+      "source_ids": [
+        "google-selection"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "script.casual",
+      "group": "script",
+      "label": "Casual Script",
+      "observable_cues": [
+        "Observe relaxed writing-like rhythm and variable connections.",
+        "Distinguish repeated type outlines from an actual handwritten source when provenance is known."
+      ],
+      "distinguish_from": "An informal mood is insufficient; a typeface may imitate writing without being actual handwriting.",
+      "possible_functions": [
+        "personal note",
+        "casual local voice"
+      ],
+      "verify_in_context": [
+        "word separation",
+        "key information recognition"
+      ],
+      "source_ids": [
+        "google-selection"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "script.brush",
+      "group": "script",
+      "label": "Brush Script",
+      "observable_cues": [
+        "Inspect stroke swelling, tapered endings and brush-like texture.",
+        "Distinguish deliberate texture from raster damage."
+      ],
+      "distinguish_from": "A rough edge alone is insufficient; brush construction may be upright or disconnected.",
+      "possible_functions": [
+        "gesture-led title",
+        "documented making process"
+      ],
+      "verify_in_context": [
+        "thin-stroke survival",
+        "texture does not erase glyphs"
+      ],
+      "source_ids": [
+        "google-selection"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "script.calligraphic",
+      "group": "script",
+      "label": "Calligraphic",
+      "observable_cues": [
+        "Inspect coherent pen-angle or tool-driven modulation.",
+        "Describe the writing-system-specific forms being evoked."
+      ],
+      "distinguish_from": "Calligraphy is broader than Latin joined script. Chinese 楷体 remains a distinct classification.",
+      "possible_functions": [
+        "explicit writing reference",
+        "tool-based rhythm"
+      ],
+      "verify_in_context": [
+        "language convention",
+        "spelling and character structure"
+      ],
+      "source_ids": [
+        "monotype-styles",
+        "google-selection"
+      ],
+      "knowledge_status": "original_diagnostic_heuristic"
+    },
+    {
+      "id": "script.handwritten",
+      "group": "script",
+      "label": "Handwritten",
+      "observable_cues": [
+        "Describe writing-like irregularity in baseline, form or spacing.",
+        "Record whether the source is actual handwriting, a font imitation or unknown."
+      ],
+      "distinguish_from": "This is a broad appearance label; it does not prove personal authorship, age or authenticity.",
+      "possible_functions": [
+        "DIY participation",
+        "child-authored expression",
+        "documented signature"
+      ],
+      "verify_in_context": [
+        "intended audience",
+        "factual text remains legible"
+      ],
+      "source_ids": [
+        "google-selection"
+      ],
+      "knowledge_status": "original_operational_umbrella"
+    },
+    {
+      "id": "mono.technical",
+      "group": "mono",
+      "label": "Technical Mono",
+      "observable_cues": [
+        "Compare advances for narrow and wide glyphs, using metadata when available.",
+        "Inspect 0/O, 1/I/l and punctuation in the exact technical string."
+      ],
+      "distinguish_from": "Technical is a use role. Fixed pitch alone cannot establish suitability, actual font use or code correctness.",
+      "possible_functions": [
+        "aligned technical labels",
+        "precise code quotation"
+      ],
+      "verify_in_context": [
+        "identifier accuracy",
+        "mixed-script fallback"
+      ],
+      "source_ids": [
+        "ms-post",
+        "google-selection"
+      ],
+      "knowledge_status": "original_operational_role"
+    },
+    {
+      "id": "mono.editorial",
+      "group": "mono",
+      "label": "Editorial Mono",
+      "observable_cues": [
+        "Verify repeated advance widths instead of assuming a typewriter appearance proves them.",
+        "Observe the role of the regular rhythm in the actual layout."
+      ],
+      "distinguish_from": "Editorial and technical mono are roles and may use the same face. Tabular numerals do not make a whole font monospaced.",
+      "possible_functions": [
+        "caption rhythm",
+        "editorial contrast"
+      ],
+      "verify_in_context": [
+        "line length",
+        "numeral versus text pitch"
+      ],
+      "source_ids": [
+        "ms-post",
+        "google-selection"
+      ],
+      "knowledge_status": "original_operational_role"
+    },
+    {
+      "id": "chinese.hei",
+      "group": "chinese",
+      "label": "中文黑体",
+      "observable_cues": [
+        "Inspect relatively even stroke construction and terminal treatment across multiple Han characters.",
+        "Check visual density and punctuation separately from Latin sans classification."
+      ],
+      "distinguish_from": "黑体 does not mean blackletter or automatically bold. Default OS fallback cannot establish the chosen face.",
+      "possible_functions": [
+        "clear information",
+        "large structural title"
+      ],
+      "verify_in_context": [
+        "繁简与地区字形",
+        "dense characters",
+        "Latin baseline and weight"
+      ],
+      "source_ids": [
+        "adobe-han-sans",
+        "adobe-han-serif"
+      ],
+      "knowledge_status": "original_chinese_review_heuristic"
+    },
+    {
+      "id": "chinese.song",
+      "group": "chinese",
+      "label": "中文宋体／明体",
+      "observable_cues": [
+        "Inspect horizontal/vertical contrast and triangular or wedge-like terminals.",
+        "Compare dense and sparse characters at the final size."
+      ],
+      "distinguish_from": "宋体/明体 naming and regional glyph conventions vary; neither is a one-to-one Didone equivalent.",
+      "possible_functions": [
+        "editorial information",
+        "delicate or robust display depending on actual cut"
+      ],
+      "verify_in_context": [
+        "thin strokes",
+        "地区字形与标点",
+        "Latin proportion"
+      ],
+      "source_ids": [
+        "ms-simsun",
+        "adobe-han-serif"
+      ],
+      "knowledge_status": "original_chinese_review_heuristic"
+    },
+    {
+      "id": "chinese.fangsong",
+      "group": "chinese",
+      "label": "仿宋",
+      "observable_cues": [
+        "Inspect fine, relatively balanced stroke texture and shaped terminals.",
+        "Compare a full Chinese phrase with 楷体 and 宋体 alternatives rather than relying on a family menu label."
+      ],
+      "distinguish_from": "A particular face needs direct evidence; official identification of FangSong as Simplified Chinese does not validate every use as academic.",
+      "possible_functions": [
+        "specific editorial texture",
+        "explicit institutional convention"
+      ],
+      "verify_in_context": [
+        "actual small-size reproduction",
+        "dense information hierarchy"
+      ],
+      "source_ids": [
+        "ms-fangsong"
+      ],
+      "knowledge_status": "original_chinese_review_heuristic"
+    },
+    {
+      "id": "chinese.kai",
+      "group": "chinese",
+      "label": "楷体",
+      "observable_cues": [
+        "Inspect regular-script-like stroke starts, turns and tapering.",
+        "Check intact character skeletons across multiple Han characters."
+      ],
+      "distinguish_from": "楷体 is not automatically casual handwriting or Latin script; inspect actual writing-like features before the script check.",
+      "possible_functions": [
+        "quoted annotation",
+        "regular-script reference"
+      ],
+      "verify_in_context": [
+        "密集字与标点",
+        "factual information recognition",
+        "regional forms"
+      ],
+      "source_ids": [
+        "ms-kaiti"
+      ],
+      "knowledge_status": "original_chinese_review_heuristic"
+    },
+    {
+      "id": "chinese.art_lettering",
+      "group": "chinese",
+      "label": "中文美术字",
+      "observable_cues": [
+        "Identify deliberate glyph-specific construction or ornament.",
+        "Verify each stroke and component against the approved characters."
+      ],
+      "distinguish_from": "Custom lettering is not necessarily a reusable font; distortion must not hide an incorrect character.",
+      "possible_functions": [
+        "single phrase identity",
+        "letter-image integration"
+      ],
+      "verify_in_context": [
+        "错漏多字",
+        "部件完整性",
+        "unmodified factual copy"
+      ],
+      "source_ids": [
+        "original-audit"
+      ],
+      "knowledge_status": "original_operational_umbrella"
+    },
+    {
+      "id": "chinese.modern_display",
+      "group": "chinese",
+      "label": "现代中文 Display",
+      "observable_cues": [
+        "Describe display-specific details and how they behave at intended size.",
+        "Separate actual letter construction from overall modern-looking treatment."
+      ],
+      "distinguish_from": "Modern is an operational use label, not a date inferred from appearance or proof of local character coverage.",
+      "possible_functions": [
+        "large Chinese title",
+        "contemporary visual identity"
+      ],
+      "verify_in_context": [
+        "rare glyph coverage",
+        "繁简一致",
+        "mixed Latin punctuation"
+      ],
+      "source_ids": [
+        "original-audit",
+        "adobe-han-serif"
+      ],
+      "knowledge_status": "original_operational_umbrella"
+    },
+    {
+      "id": "chinese.experimental",
+      "group": "chinese",
+      "label": "实验性中文字体",
+      "observable_cues": [
+        "Identify which stroke, component or spatial conventions are changed.",
+        "Check whether intended readers recover the exact characters without a supplied answer."
+      ],
+      "distinguish_from": "Accidental generated glyph damage is not experimental design evidence. Keep protected facts intact.",
+      "possible_functions": [
+        "concept-specific title",
+        "readable character experimentation"
+      ],
+      "verify_in_context": [
+        "部件与字序",
+        "audience recognition",
+        "factual copy protection"
+      ],
+      "source_ids": [
+        "original-audit"
+      ],
+      "knowledge_status": "original_operational_umbrella"
+    }
+  ]
+}

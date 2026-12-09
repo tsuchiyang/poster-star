@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "task",
+    "description",
+    "format",
+    "copy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task": {
+      "enum": [
+        "poster",
+        "original_art",
+        "photo_redraw"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "style_id": {
+      "type": "string"
+    },
+    "format": {
+      "type": "object",
+      "required": [
+        "width",
+        "height",
+        "aspect_ratio"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 12000
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 12000
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*:[1-9][0-9]*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "copy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string"
+          },
+          "source_text": {
+            "type": "string"
+          },
+          "permission": {
+            "type": "string"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "critical": {
+            "type": "boolean"
+          },
+          "level": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "line_joiner": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "assets": {
+      "type": "array"
+    },
+    "facts": {
+      "type": "object"
+    },
+    "pilot": {
+      "type": "boolean"
+    },
+    "category": {
+      "type": "string"
+    },
+    "typography_challenge": {
+      "type": "boolean"
+    },
+    "must_not_invent": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "max_generations": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "max_repairs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "intent": {
+      "type": "string"
+    },
+    "audience": {
+      "type": [
+        "string",
+        "array",
+        "object"
+      ]
+    },
+    "reading_context": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "image_text": {
+      "type": "object"
+    },
+    "typography": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "typography_relationship_plan": {
+      "$ref": "#/$defs/typographyRelationshipPlan"
+    },
+    "reading_order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "palette": {
+      "type": [
+        "string",
+        "array",
+        "object"
+      ]
+    },
+    "style_goals": {
+      "type": [
+        "string",
+        "array",
+        "object"
+      ]
+    },
+    "design_constraints": {
+      "type": [
+        "string",
+        "array",
+        "object"
+      ]
+    },
+    "constraints": {
+      "type": "array"
+    },
+    "permissions": {
+      "type": "object"
+    },
+    "preservation": {
+      "type": [
+        "string",
+        "array",
+        "object"
+      ]
+    },
+    "art_direction": {
+      "type": [
+        "string",
+        "array",
+        "object"
+      ]
+    },
+    "interpretation_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_facts": {
+      "type": [
+        "array",
+        "object"
+      ]
+    },
+    "critical_facts": {
+      "type": [
+        "array",
+        "object"
+      ]
+    },
+    "transparent_background": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "typographyRelationshipPlan": {
+      "title": "Typography Relationship Plan",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "basis",
+        "subject_structure",
+        "opportunity",
+        "relationships",
+        "preserve"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "basis": {
+          "enum": [
+            "observed_source",
+            "design_intent"
+          ]
+        },
+        "subject_structure": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 320,
+          "pattern": "\\S"
+        },
+        "opportunity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 320,
+          "pattern": "\\S"
+        },
+        "relationships": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "ALIGN",
+              "WRAP",
+              "OCCLUDE",
+              "EMBED",
+              "FRAME",
+              "FOLLOW",
+              "INTERLOCK",
+              "REPLACE",
+              "MASK",
+              "CROP",
+              "DEPTH",
+              "RHYTHM",
+              "COUNTERWEIGHT",
+              "NEGATIVE_SPACE",
+              "PERSPECTIVE",
+              "SCALE_RELATION"
+            ]
+          }
+        },
+        "preserve": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 220,
+            "pattern": "\\S"
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "asset_id",
+            "sha256"
+          ],
+          "properties": {
+            "asset_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "\\S"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "evidence_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "\\S"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "observed_source"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "source"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "source"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

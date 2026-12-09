@@ -1,0 +1,19 @@
+{
+  "name": "poster-star",
+  "version": "2.0.2",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "verify": "node --test test/*.test.mjs",
+    "poster": "node scripts/poster-star.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  },
+  "description": "Poster, painting and photo-redraw workflows with editable typography, local reference inputs and offline review.",
+  "license": "MIT"
+}

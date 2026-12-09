@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0-cp1",
+  "id": "arc-plan",
+  "task": "original_art",
+  "subject_kind": "other",
+  "request": {
+    "id": "ink-bowl-study",
+    "goal": "Explore the negative shape and repeated arcs of a shallow bowl.",
+    "format": {
+      "width": 600,
+      "height": 800,
+      "ratio": "3:4"
+    },
+    "copy": []
+  },
+  "assets": [],
+  "observation": {
+    "status": "not_applicable",
+    "tool": "none",
+    "records": []
+  },
+  "strategy": {
+    "primary_relation": {
+      "elements": [
+        "rim",
+        "shadow"
+      ],
+      "relation": "repeat",
+      "description": "The shorter shadow repeats the long rim."
+    },
+    "hierarchy": {
+      "dominant": "Bowl rim",
+      "supporting": [
+        "Shadow"
+      ],
+      "quiet": "Space above the rim"
+    },
+    "typography": {
+      "role": "none",
+      "relationship": "No lettering requested."
+    },
+    "palette": [
+      {
+        "color": "#163D38",
+        "role": "Ink"
+      },
+      {
+        "color": "#F2EAD9",
+        "role": "Paper"
+      }
+    ]
+  },
+  "methods": [
+    {
+      "id": "tier1.mono.focal_release",
+      "inputs": {
+        "focus": "Bowl rim",
+        "release": "Space above the rim"
+      }
+    }
+  ]
+}

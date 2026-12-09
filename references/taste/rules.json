@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "focus-route",
+      "title": "阅读路径",
+      "core": true,
+      "tags": [
+        "阅读路径",
+        "focus-route",
+        "oversized-anchor",
+        "editorial-index"
+      ],
+      "rule": "Follow the main visual element to the next piece of approved information.",
+      "evidence_requirements": [
+        "Check the outline at thumbnail size."
+      ]
+    },
+    {
+      "id": "optical-gaps",
+      "title": "字距",
+      "core": false,
+      "tags": [
+        "字距",
+        "optical-gaps",
+        "optical-spacing"
+      ],
+      "rule": "Check each space between the actual letters at display size.",
+      "evidence_requirements": [
+        "Compare wide counters and adjacent thin stems."
+      ]
+    },
+    {
+      "id": "font-roles",
+      "title": "字体分工",
+      "core": false,
+      "tags": [
+        "字体分工",
+        "font-roles",
+        "editorial-index"
+      ],
+      "rule": "Assign a distinct purpose to display, explanation and labels.",
+      "evidence_requirements": [
+        "Read labels in sequence at the intended size."
+      ]
+    },
+    {
+      "id": "bilingual-optics",
+      "title": "中英混排",
+      "core": false,
+      "tags": [
+        "中英混排",
+        "bilingual-optics",
+        "bilingual-lockup"
+      ],
+      "rule": "Balance the actual visible weight and apparent height across both scripts.",
+      "evidence_requirements": [
+        "Compare punctuation, numerals and baselines."
+      ]
+    },
+    {
+      "id": "chinese-breaks",
+      "title": "中文断行",
+      "core": false,
+      "tags": [
+        "中文断行",
+        "chinese-breaks",
+        "editorial-index"
+      ],
+      "rule": "Compare punctuation and word grouping across the approved lines.",
+      "evidence_requirements": [
+        "Read labels in sequence at the intended size."
+      ]
+    },
+    {
+      "id": "text-image-duality",
+      "title": "字图关系",
+      "core": false,
+      "tags": [
+        "字图关系",
+        "text-image-duality",
+        "type-as-image"
+      ],
+      "rule": "Let one edge support both the subject and the form of a word.",
+      "evidence_requirements": [
+        "Check that both the word and subject still read."
+      ]
+    },
+    {
+      "id": "color-as-structure",
+      "title": "色彩组织",
+      "core": false,
+      "tags": [
+        "色彩组织",
+        "color-as-structure",
+        "negative-type"
+      ],
+      "rule": "Trace which areas are linked by each repeated color.",
+      "evidence_requirements": [
+        "Keep enclosed counters distinguishable."
+      ]
+    },
+    {
+      "id": "source-copy-filter",
+      "title": "文案保护",
+      "core": false,
+      "tags": [
+        "文案保护",
+        "source-copy-filter",
+        "editorial-index"
+      ],
+      "rule": "Transcribe the final visible words and compare them to the approved list.",
+      "evidence_requirements": [
+        "Read labels in sequence at the intended size."
+      ]
+    },
+    {
+      "id": "two-scale-review",
+      "title": "远近观看",
+      "core": false,
+      "tags": [
+        "远近观看",
+        "two-scale-review",
+        "optical-spacing"
+      ],
+      "rule": "Inspect the silhouette as a thumbnail and inspect glyphs at output size.",
+      "evidence_requirements": [
+        "Compare wide counters and adjacent thin stems."
+      ]
+    },
+    {
+      "id": "relationship-not-replica",
+      "title": "参考关系",
+      "core": false,
+      "tags": [
+        "参考关系",
+        "relationship-not-replica",
+        "foreground-weave"
+      ],
+      "rule": "State which observed relation supports the brief and which source-specific elements should stay out.",
+      "evidence_requirements": [
+        "Check the crowded strokes on the crossing."
+      ]
+    }
+  ]
+}

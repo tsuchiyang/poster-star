@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "techniques": [
+    {
+      "id": "oversized-anchor",
+      "name": "大字重心",
+      "when": "Choose this treatment when 大字重心 serves the brief.",
+      "apply": "Make the display word the largest connected mass.",
+      "check": "Check the outline at thumbnail size.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "foreground-weave",
+      "name": "前景穿插",
+      "when": "Choose this treatment when 前景穿插 serves the brief.",
+      "apply": "Cross the subject and the headline once at an unambiguous edge.",
+      "check": "Check the crowded strokes on the crossing.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "cutout-sticker",
+      "name": "剪形边缘",
+      "when": "Choose this treatment when 剪形边缘 serves the brief.",
+      "apply": "Place a cut shape with a narrow edge that stays visible against its background.",
+      "check": "Inspect joins and unintended slivers.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "silhouette-echo",
+      "name": "轮廓呼应",
+      "when": "Choose this treatment when 轮廓呼应 serves the brief.",
+      "apply": "Repeat a contour in a second field using a smaller visual weight.",
+      "check": "Check that the subject remains identifiable.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "expressive-lettering",
+      "name": "手绘字形",
+      "when": "Choose this treatment when 手绘字形 serves the brief.",
+      "apply": "Carry one stroke treatment through the headline.",
+      "check": "Compare repeated characters and open counters.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "material-type",
+      "name": "材质字",
+      "when": "Choose this treatment when 材质字 serves the brief.",
+      "apply": "Make a word share the light and texture of a named surface.",
+      "check": "Check the material changes at its edge.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "image-filled-type",
+      "name": "图像填字",
+      "when": "Choose this treatment when 图像填字 serves the brief.",
+      "apply": "Map imagery into the word silhouette using one consistent crop.",
+      "check": "Inspect the narrow strokes at final size.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "negative-type",
+      "name": "负形字",
+      "when": "Choose this treatment when 负形字 serves the brief.",
+      "apply": "Cut letters from a larger shape so the background reads through.",
+      "check": "Keep enclosed counters distinguishable.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "contour-wrap",
+      "name": "沿轮廓排字",
+      "when": "Choose this treatment when 沿轮廓排字 serves the brief.",
+      "apply": "Route short copy along the outside of an observed contour.",
+      "check": "Check the gap at sharp turns.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "perspective-type",
+      "name": "透视字",
+      "when": "Choose this treatment when 透视字 serves the brief.",
+      "apply": "Anchor the baseline and cap line to the same plane.",
+      "check": "Look for legible compressed characters.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "editorial-index",
+      "name": "信息编排",
+      "when": "Choose this treatment when 信息编排 serves the brief.",
+      "apply": "Group factual copy into a stable ordered column.",
+      "check": "Read labels in sequence at the intended size.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "local-print",
+      "name": "局部印迹",
+      "when": "Choose this treatment when 局部印迹 serves the brief.",
+      "apply": "Apply the print treatment only to a named visual region.",
+      "check": "Inspect protected characters for lost strokes.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "optical-spacing",
+      "name": "光学字距",
+      "when": "Choose this treatment when 光学字距 serves the brief.",
+      "apply": "Adjust the visible gaps in a headline pair by pair.",
+      "check": "Compare wide counters and adjacent thin stems.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "bilingual-lockup",
+      "name": "双语字组",
+      "when": "Choose this treatment when 双语字组 serves the brief.",
+      "apply": "Fit both scripts to compatible apparent height and weight.",
+      "check": "Compare punctuation, numerals and baselines.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "transparent-overprint",
+      "name": "透明叠印",
+      "when": "Choose this treatment when 透明叠印 serves the brief.",
+      "apply": "Use a crossing of two transparent color fields to create a third tone.",
+      "check": "Measure readability across the crossing.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "modular-glyphs",
+      "name": "模块字形",
+      "when": "Choose this treatment when 模块字形 serves the brief.",
+      "apply": "Build recurring strokes from a small repeatable set of shapes.",
+      "check": "Verify each character after assembly.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "type-as-image",
+      "name": "文字成像",
+      "when": "Choose this treatment when 文字成像 serves the brief.",
+      "apply": "Assign the silhouette of a word a structural role in the subject.",
+      "check": "Check that both the word and subject still read.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "controlled-distortion",
+      "name": "受控变形",
+      "when": "Choose this treatment when 受控变形 serves the brief.",
+      "apply": "Deform a chosen display word along a single direction.",
+      "check": "Keep essential stroke distinctions.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "contour-multiplication",
+      "name": "轮廓复线",
+      "when": "Choose this treatment when 轮廓复线 serves the brief.",
+      "apply": "Repeat an edge with a deliberate interval and endpoint.",
+      "check": "Keep the subject separate from its echoes.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    },
+    {
+      "id": "semantic-process",
+      "name": "主题工艺",
+      "when": "Choose this treatment when 主题工艺 serves the brief.",
+      "apply": "Choose a mark-making process linked to a specified material or subject.",
+      "check": "Check where the mark starts, changes or ends.",
+      "risk": "Protect the approved glyphs and legibility at delivery size."
+    }
+  ]
+}

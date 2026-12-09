@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "focus-route",
+      "title": "阅读路径",
+      "needs": [
+        "阅读路径",
+        "focus-route"
+      ],
+      "technique_ids": [
+        "oversized-anchor",
+        "editorial-index"
+      ],
+      "apply": "Follow the main visual element to the next piece of approved information.",
+      "check": "Check the outline at thumbnail size.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "optical-gaps",
+      "title": "字距",
+      "needs": [
+        "字距",
+        "optical-gaps"
+      ],
+      "technique_ids": [
+        "optical-spacing"
+      ],
+      "apply": "Check each space between the actual letters at display size.",
+      "check": "Compare wide counters and adjacent thin stems.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "font-roles",
+      "title": "字体分工",
+      "needs": [
+        "字体分工",
+        "font-roles"
+      ],
+      "technique_ids": [
+        "editorial-index"
+      ],
+      "apply": "Assign a distinct purpose to display, explanation and labels.",
+      "check": "Read labels in sequence at the intended size.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "bilingual-optics",
+      "title": "中英混排",
+      "needs": [
+        "中英混排",
+        "bilingual-optics"
+      ],
+      "technique_ids": [
+        "bilingual-lockup"
+      ],
+      "apply": "Balance the actual visible weight and apparent height across both scripts.",
+      "check": "Compare punctuation, numerals and baselines.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "chinese-breaks",
+      "title": "中文断行",
+      "needs": [
+        "中文断行",
+        "chinese-breaks"
+      ],
+      "technique_ids": [
+        "editorial-index"
+      ],
+      "apply": "Compare punctuation and word grouping across the approved lines.",
+      "check": "Read labels in sequence at the intended size.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "purposeful-crop",
+      "title": "裁切",
+      "needs": [
+        "裁切",
+        "purposeful-crop"
+      ],
+      "technique_ids": [
+        "oversized-anchor"
+      ],
+      "apply": "Place any intentional crop on an expressive element with spare identifying detail.",
+      "check": "Check the outline at thumbnail size.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "controlled-deformation",
+      "title": "变形",
+      "needs": [
+        "变形",
+        "controlled-deformation"
+      ],
+      "technique_ids": [
+        "controlled-distortion"
+      ],
+      "apply": "Inspect the most compressed part of a glyph before accepting a distortion.",
+      "check": "Keep essential stroke distinctions.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "generative-grid",
+      "title": "模块网格",
+      "needs": [
+        "模块网格",
+        "generative-grid"
+      ],
+      "technique_ids": [
+        "modular-glyphs"
+      ],
+      "apply": "Use the spacing of a recurring unit to set a reading rhythm.",
+      "check": "Verify each character after assembly.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "text-image-duality",
+      "title": "字图关系",
+      "needs": [
+        "字图关系",
+        "text-image-duality"
+      ],
+      "technique_ids": [
+        "type-as-image"
+      ],
+      "apply": "Let one edge support both the subject and the form of a word.",
+      "check": "Check that both the word and subject still read.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "contour-hierarchy",
+      "title": "轮廓",
+      "needs": [
+        "轮廓",
+        "contour-hierarchy"
+      ],
+      "technique_ids": [
+        "contour-wrap",
+        "contour-multiplication"
+      ],
+      "apply": "Choose which edge should remain identifiable when several meet.",
+      "check": "Check the gap at sharp turns.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "writing-as-action",
+      "title": "笔触",
+      "needs": [
+        "笔触",
+        "writing-as-action"
+      ],
+      "technique_ids": [
+        "expressive-lettering"
+      ],
+      "apply": "Make the mark direction and stroke ending intelligible in the final letters.",
+      "check": "Compare repeated characters and open counters.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "intentional-interface",
+      "title": "信息层级",
+      "needs": [
+        "信息层级",
+        "intentional-interface"
+      ],
+      "technique_ids": [
+        "editorial-index"
+      ],
+      "apply": "Group only labels that have a distinct reading task.",
+      "check": "Read labels in sequence at the intended size.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "cutout-scale",
+      "title": "剪形",
+      "needs": [
+        "剪形",
+        "cutout-scale"
+      ],
+      "technique_ids": [
+        "cutout-sticker",
+        "silhouette-echo"
+      ],
+      "apply": "Check the transition between the main cut shape and a smaller secondary form.",
+      "check": "Inspect joins and unintended slivers.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "local-tonal-overlay",
+      "title": "局部层叠",
+      "needs": [
+        "局部层叠",
+        "local-tonal-overlay"
+      ],
+      "technique_ids": [
+        "transparent-overprint"
+      ],
+      "apply": "Adjust the value close to the letters that need contrast.",
+      "check": "Measure readability across the crossing.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "color-as-structure",
+      "title": "色彩组织",
+      "needs": [
+        "色彩组织",
+        "color-as-structure"
+      ],
+      "technique_ids": [
+        "negative-type"
+      ],
+      "apply": "Trace which areas are linked by each repeated color.",
+      "check": "Keep enclosed counters distinguishable.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "series-invariants",
+      "title": "套系",
+      "needs": [
+        "套系",
+        "series-invariants"
+      ],
+      "technique_ids": [
+        "modular-glyphs"
+      ],
+      "apply": "Choose a shared spacing interval for the series and vary it only for a stated reason.",
+      "check": "Verify each character after assembly.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "surface-hierarchy",
+      "title": "材料层次",
+      "needs": [
+        "材料层次",
+        "surface-hierarchy"
+      ],
+      "technique_ids": [
+        "material-type",
+        "local-print"
+      ],
+      "apply": "Put the strongest surface change on an important edge.",
+      "check": "Check the material changes at its edge.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "metaphor-in-form",
+      "title": "形态隐喻",
+      "needs": [
+        "形态隐喻",
+        "metaphor-in-form"
+      ],
+      "technique_ids": [
+        "type-as-image"
+      ],
+      "apply": "Use a structural feature of the subject to carry the intended association.",
+      "check": "Check that both the word and subject still read.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "context-sensitive-density",
+      "title": "疏密",
+      "needs": [
+        "疏密",
+        "context-sensitive-density"
+      ],
+      "technique_ids": [
+        "oversized-anchor"
+      ],
+      "apply": "Check whether dense marks compete with the next required reading stop.",
+      "check": "Check the outline at thumbnail size.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "source-copy-filter",
+      "title": "文案保护",
+      "needs": [
+        "文案保护",
+        "source-copy-filter"
+      ],
+      "technique_ids": [
+        "editorial-index"
+      ],
+      "apply": "Transcribe the final visible words and compare them to the approved list.",
+      "check": "Read labels in sequence at the intended size.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "two-scale-review",
+      "title": "远近观看",
+      "needs": [
+        "远近观看",
+        "two-scale-review"
+      ],
+      "technique_ids": [
+        "optical-spacing"
+      ],
+      "apply": "Inspect the silhouette as a thumbnail and inspect glyphs at output size.",
+      "check": "Compare wide counters and adjacent thin stems.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "honest-production-route",
+      "title": "交付能力",
+      "needs": [
+        "交付能力",
+        "honest-production-route"
+      ],
+      "technique_ids": [
+        "semantic-process"
+      ],
+      "apply": "Use the delivered file to verify which text, forms and surfaces remain editable.",
+      "check": "Check where the mark starts, changes or ends.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "relationship-not-replica",
+      "title": "参考关系",
+      "needs": [
+        "参考关系",
+        "relationship-not-replica"
+      ],
+      "technique_ids": [
+        "foreground-weave"
+      ],
+      "apply": "State which observed relation supports the brief and which source-specific elements should stay out.",
+      "check": "Check the crowded strokes on the crossing.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    },
+    {
+      "id": "static-motion-translation",
+      "title": "方向动势",
+      "needs": [
+        "方向动势",
+        "static-motion-translation"
+      ],
+      "technique_ids": [
+        "perspective-type"
+      ],
+      "apply": "Use a change in interval or direction to indicate a movement in a still image.",
+      "check": "Look for legible compressed characters.",
+      "avoid": "Check the approved subject, facts and copy after making the change."
+    }
+  ]
+}

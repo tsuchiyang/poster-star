@@ -1,0 +1,58 @@
+{
+  "width": 600,
+  "height": 800,
+  "font_family": "sans-serif",
+  "background": {
+    "color": "#173D37"
+  },
+  "layers": [
+    {
+      "id": "fold",
+      "type": "shape",
+      "x": 116,
+      "y": 175,
+      "width": 420,
+      "height": 430,
+      "z": 1,
+      "color": "#F78C51",
+      "path": "M 0 330 L 240 0 L 420 80 L 162 430 Z"
+    },
+    {
+      "id": "paper",
+      "type": "shape",
+      "x": 145,
+      "y": 180,
+      "width": 385,
+      "height": 330,
+      "z": 2,
+      "color": "#E8E1CB",
+      "path": "M 0 205 L 212 0 L 385 78 L 169 330 Z"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "title",
+      "x": 40,
+      "y": 58,
+      "width": 530,
+      "height": 94,
+      "font_size": 62,
+      "line_height": 1.2,
+      "weight": 700,
+      "color": "#E8E1CB",
+      "z": 3
+    },
+    {
+      "id": "caption",
+      "x": 44,
+      "y": 655,
+      "width": 500,
+      "height": 54,
+      "font_size": 35,
+      "line_height": 1.2,
+      "weight": 500,
+      "color": "#E8E1CB",
+      "z": 3
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/poster/creative-plan/1.0.0-cp1",
+  "title": "Creative decision plan, separate from deterministic geometry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "task",
+    "subject_kind",
+    "request",
+    "assets",
+    "observation",
+    "strategy",
+    "methods"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0-cp1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{1,100}$"
+    },
+    "task": {
+      "enum": [
+        "poster",
+        "photo_redraw",
+        "original_art"
+      ]
+    },
+    "subject_kind": {
+      "enum": [
+        "product",
+        "group",
+        "person",
+        "architecture",
+        "landscape",
+        "object",
+        "other"
+      ]
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "id",
+        "goal",
+        "format",
+        "copy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "type": "object",
+          "required": [
+            "width",
+            "height",
+            "ratio"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 64,
+              "maximum": 8192
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 64,
+              "maximum": 8192
+            },
+            "ratio": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*:[1-9][0-9]*$"
+            }
+          }
+        },
+        "copy": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "text",
+              "kind",
+              "required",
+              "critical"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "display",
+                  "fact"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "critical": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "path",
+          "role",
+          "preservation",
+          "required_anchors",
+          "provenance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "subject",
+              "reference",
+              "support",
+              "edit_target",
+              "mask"
+            ]
+          },
+          "preservation": {
+            "enum": [
+              "appearance",
+              "native_pixels",
+              "none"
+            ]
+          },
+          "required_anchors": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "tool",
+        "records"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "actually_viewed",
+            "not_applicable"
+          ]
+        },
+        "tool": {
+          "enum": [
+            "view_image",
+            "none"
+          ]
+        },
+        "records": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "required": [
+              "asset_id",
+              "sha256",
+              "anchors"
+            ],
+            "properties": {
+              "asset_id": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "anchors": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "palette": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^#[a-fA-F0-9]{6}$"
+                }
+              },
+              "light": {
+                "type": "string"
+              },
+              "grounding": {
+                "type": "string"
+              },
+              "group": {
+                "type": "object",
+                "required": [
+                  "count",
+                  "order"
+                ],
+                "properties": {
+                  "count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "order": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "uniqueItems": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_relation",
+        "hierarchy",
+        "typography",
+        "palette"
+      ],
+      "properties": {
+        "primary_relation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "elements",
+            "relation",
+            "description"
+          ],
+          "properties": {
+            "elements": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "relation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "hierarchy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dominant",
+            "supporting",
+            "quiet"
+          ],
+          "properties": {
+            "dominant": {
+              "type": "string",
+              "minLength": 1
+            },
+            "supporting": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "quiet": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "role",
+            "relationship"
+          ],
+          "properties": {
+            "role": {
+              "enum": [
+                "structural",
+                "supporting",
+                "none"
+              ]
+            },
+            "relationship": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "palette": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "color",
+              "role"
+            ],
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "methods": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "inputs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inputs": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scene_additions": {
+          "type": "boolean"
+        },
+        "subject_repetition": {
+          "type": "boolean"
+        }
+      }
+    },
+    "code_document": {
+      "type": "string",
+      "minLength": 1
+    },
+    "optional_recipes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

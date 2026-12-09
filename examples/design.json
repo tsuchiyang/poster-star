@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0-cg1",
+  "design": {
+    "schema_version": "1.1.0",
+    "id": "folded-fields",
+    "request_id": "fold-grid",
+    "task": "commercial_poster",
+    "format": {
+      "width": 600,
+      "height": 800,
+      "ratio": "3:4"
+    },
+    "copy": [
+      {
+        "id": "title",
+        "kind": "display",
+        "text": "FOLD",
+        "required": true,
+        "critical": false,
+        "source": "Synthetic example"
+      }
+    ],
+    "assets": [],
+    "visual_strategy": {
+      "concept": "Two contrasting fields divide the page below a short headline.",
+      "route": "typography-led",
+      "tone": [
+        "quiet"
+      ],
+      "intensity": 2,
+      "actions": [
+        {
+          "verb": "contrast",
+          "purpose": "Separate the paper fields by color.",
+          "targets": [
+            "light",
+            "dark"
+          ]
+        }
+      ]
+    },
+    "composition": {
+      "layout_family": "split field",
+      "background": "#183C32",
+      "layers": [
+        {
+          "id": "light",
+          "kind": "shape",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 300,
+            "height": 800
+          },
+          "z": 0,
+          "shape": "rect",
+          "fill": "#E4D7A8"
+        },
+        {
+          "id": "dark",
+          "kind": "shape",
+          "box": {
+            "x": 300,
+            "y": 0,
+            "width": 300,
+            "height": 800
+          },
+          "z": 1,
+          "shape": "rect",
+          "fill": "#F99162"
+        },
+        {
+          "id": "word",
+          "kind": "text",
+          "box": {
+            "x": 30,
+            "y": 40,
+            "width": 525,
+            "height": 150
+          },
+          "z": 4,
+          "copy_id": "title",
+          "font_role": "display_latin",
+          "font_size": 92,
+          "weight": 700,
+          "color": "#17291F"
+        }
+      ]
+    },
+    "typography_rendering": {
+      "renderer": "svg_html",
+      "exact_text_required": true,
+      "fonts": {
+        "display_latin": "sans-serif",
+        "display_zh": "sans-serif",
+        "body_latin": "sans-serif",
+        "body_zh": "sans-serif"
+      }
+    },
+    "image_generation": {
+      "do_not_render_text": true,
+      "preserve": [
+        "composition"
+      ],
+      "hard_regions": [
+        {
+          "layer_id": "word",
+          "purpose": "Headline"
+        }
+      ],
+      "allowed_optimizations": [
+        "Keep the color split."
+      ]
+    },
+    "validation": {
+      "safe_margin": 10,
+      "maximum_bleed": 0,
+      "minimum_fact_font": 20,
+      "human_acceptance": "unreviewed"
+    }
+  },
+  "operations": [
+    {
+      "action": "structures.split_field",
+      "targets": [
+        "light",
+        "dark"
+      ],
+      "parameters": {
+        "axis": "vertical",
+        "split": 0.58,
+        "gutter": 2
+      },
+      "reason": "Adjust the central color join."
+    }
+  ]
+}

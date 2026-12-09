@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "styles": [
+    {
+      "id": "brief",
+      "name": "Brief only",
+      "aliases": [
+        "按简报"
+      ],
+      "instructions": [
+        "Use the subject, materials and visual hierarchy specified in the brief."
+      ],
+      "checks": [
+        "Verify the declared subject, proportions and any approved words against the result."
+      ]
+    },
+    {
+      "id": "folded-paper",
+      "name": "Folded paper",
+      "aliases": [
+        "纸折面"
+      ],
+      "instructions": [
+        "Construct the subject from broad paper planes. A fold changes the direction of the plane and creates a thin contact shadow.",
+        "Use one sheet as the background and let a cut edge interrupt its flat color."
+      ],
+      "modes": {
+        "poster": [
+          "Connect a headline edge with one fold while keeping the interiors of the letters open."
+        ],
+        "painting": [
+          "Repeat a fold at two scales to carry attention between planes."
+        ],
+        "photo_redraw": [
+          "Use the source silhouette and its marked landmarks to position changes of plane."
+        ]
+      },
+      "checks": [
+        "Could a fold be traced between the planes it connects?"
+      ]
+    },
+    {
+      "id": "parallel-ink",
+      "name": "Parallel ink",
+      "aliases": [
+        "平行墨线"
+      ],
+      "instructions": [
+        "Build the subject from straight ink marks of varying lengths. Change line spacing only when the form turns or enters shadow."
+      ],
+      "modes": {
+        "poster": [
+          "Read the headline at the intended viewing size. Move nearby marks if a counter fills in."
+        ],
+        "painting": [
+          "Let unmarked paper describe a light surface inside the subject."
+        ],
+        "photo_redraw": [
+          "Place the densest intervals at shadows that are present in the supplied image."
+        ]
+      },
+      "checks": [
+        "Do the line groups describe a visible change in form or light?"
+      ]
+    }
+  ]
+}

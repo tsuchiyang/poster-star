@@ -1,0 +1,72 @@
+{
+  "sources": [
+    {
+      "id": "original-audit",
+      "title": "Poster-Star typography review criteria"
+    },
+    {
+      "id": "original-benchmark",
+      "title": "Poster-Star typography review criteria"
+    },
+    {
+      "id": "google-selection",
+      "title": "Choosing Web Fonts: A Beginner’s Guide",
+      "url": "https://design.google/library/choosing-web-fonts-beginners-guide"
+    },
+    {
+      "id": "monotype-styles",
+      "title": "A Typography Style Guide",
+      "url": "https://www.monotype.com/resources/guide-type-styles"
+    },
+    {
+      "id": "adobe-han-serif",
+      "title": "Source Han Serif - Pan-CJK Simplified Chinese",
+      "url": "https://fonts.adobe.com/fonts/source-han-serif-simplified-chinese"
+    },
+    {
+      "id": "adobe-han-sans",
+      "title": "Source Han Sans goes variable",
+      "url": "https://blog.adobe.com/en/publish/2021/04/08/source-han-sans-goes-variable"
+    },
+    {
+      "id": "ms-simsun",
+      "title": "SimSun & NSimSun font family",
+      "url": "https://learn.microsoft.com/en-us/typography/font-list/simsun"
+    },
+    {
+      "id": "ms-fangsong",
+      "title": "FangSong font family",
+      "url": "https://learn.microsoft.com/en-us/typography/font-list/fangsong"
+    },
+    {
+      "id": "ms-kaiti",
+      "title": "KaiTi font family",
+      "url": "https://learn.microsoft.com/en-us/typography/font-list/kaiti"
+    },
+    {
+      "id": "ms-otff",
+      "title": "The OpenType Font File",
+      "url": "https://learn.microsoft.com/en-us/typography/opentype/spec/otff"
+    },
+    {
+      "id": "ms-name",
+      "title": "name — Naming Table",
+      "url": "https://learn.microsoft.com/en-us/typography/opentype/spec/name"
+    },
+    {
+      "id": "ms-os2",
+      "title": "OS/2 — OS/2 and Windows Metrics Table",
+      "url": "https://learn.microsoft.com/en-us/typography/opentype/spec/os2"
+    },
+    {
+      "id": "ms-cmap",
+      "title": "cmap — Character to Glyph Index Mapping Table",
+      "url": "https://learn.microsoft.com/en-us/typography/opentype/spec/cmap"
+    },
+    {
+      "id": "ms-post",
+      "title": "post — PostScript Table",
+      "url": "https://learn.microsoft.com/en-us/typography/opentype/spec/post"
+    }
+  ]
+}

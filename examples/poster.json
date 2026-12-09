@@ -1,0 +1,40 @@
+{
+  "id": "paper-in-motion",
+  "task": "poster",
+  "description": "纸带从左下向右上弯折，投影显出两片纸之间的距离。",
+  "audience": "纸艺爱好者",
+  "style_id": "folded-paper",
+  "format": {
+    "width": 600,
+    "height": 800,
+    "aspect_ratio": "3:4"
+  },
+  "copy": [
+    {
+      "id": "title",
+      "text": "纸的弧线",
+      "source": "纸的弧线",
+      "permission": "locked",
+      "level": "title"
+    },
+    {
+      "id": "caption",
+      "text": "Paper in Motion",
+      "source": "Paper in Motion",
+      "permission": "locked",
+      "level": "caption"
+    }
+  ],
+  "reading_order": [
+    "title",
+    "caption"
+  ],
+  "palette": [
+    "#173D37",
+    "#E8E1CB",
+    "#F78C51"
+  ],
+  "facts": {
+    "synthetic": true
+  }
+}

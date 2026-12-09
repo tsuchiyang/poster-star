@@ -1,0 +1,19 @@
+{
+  "id": "fold-grid",
+  "format": {
+    "width": 600,
+    "height": 800,
+    "ratio": "3:4"
+  },
+  "copy": [
+    {
+      "id": "title",
+      "kind": "display",
+      "text": "FOLD",
+      "required": true,
+      "critical": false,
+      "source": "Synthetic example"
+    }
+  ],
+  "goal": "Set the word FOLD above two paper fields."
+}
